@@ -1,0 +1,33 @@
+{% if site.data.settings.work.enable == true %}
+<!-- begin works -->
+<div class="container">
+  <section id="work" class="section works animate">
+    <div class="section__info section__info--wide">
+      <h2 class="section__title">{{ site.data.settings.work.work__title }}</h2>
+      <div class="section__signals" aria-label="Project focus areas">
+        {% assign sorted = site.works | sort: 'date' | reverse %}
+        {% for signal in site.data.settings.work.work__signals %}
+        <span>{{ signal }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="projects__marquee" aria-label="Selected project cases" tabindex="0">
+      <div class="projects__list">
+        {% for work in sorted %}
+        <article class="project">
+          <div class="project__media">
+            <img src="{{ work.image }}" alt="{{ work.title }}">
+          </div>
+          <div class="project__content">
+            <div class="work__category">{{ work.category | replace: '|', '/' }}</div>
+            <h3 class="project__title">{{ work.title }}</h3>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+<!-- end works -->
+{% endif %}
