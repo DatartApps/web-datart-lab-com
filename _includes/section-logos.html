@@ -9,16 +9,14 @@
           <h2 class="section__small__title">{{ site.data.settings.logos.logos__title }}</h2>
         </div>
 
-        <div class="logos__marquee" aria-label="{{ site.data.settings.logos.logos__title }}" tabindex="0">
-          <div class="logos__list">
-            {% for logo in site.data.settings.logo__items %}
-            <div class="logos__item">
-              <a href="{{ logo.link }}" class="logos__link" rel="noopener">
-                <img src="{{ logo.image }}" draggable="false" alt="{{ logo.name }}" class="logos__image">
-              </a>
-            </div>
-            {% endfor %}
+        <div class="logos__list" aria-label="{{ site.data.settings.logos.logos__title }}">
+          {% for logo in site.data.settings.logo__items %}
+          <div class="logos__item">
+            <a href="{{ logo.link }}" class="logos__link" rel="noopener">
+              <img src="{{ logo.image }}" draggable="false" alt="{{ logo.name }}" class="logos__image">
+            </a>
           </div>
+          {% endfor %}
         </div>
 
       </div>

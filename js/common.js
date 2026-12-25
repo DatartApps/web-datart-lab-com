@@ -5,8 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const streams = [
-    createStream(".projects__marquee", ".projects__list"),
-    createStream(".logos__marquee", ".logos__list")
+    createStream(".projects__marquee", ".projects__list")
   ].filter((stream) => stream.rail && stream.track);
 
   streams.forEach(bindStreamControls);
